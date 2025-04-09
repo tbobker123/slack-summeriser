@@ -1,0 +1,38 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.log
+*.sqlite3
+.env
+.env.*
+
+# Python virtual environment
+venv/
+.env/
+
+# === FastAPI Specific ===
+tokens.json
+
+# === VS Code & IDEs ===
+.vscode/
+.idea/
+
+# === Node.js / Next.js ===
+frontend/node_modules/
+frontend/.next/
+frontend/.env
+frontend/.env.*
+
+# === Next.js static export ===
+frontend/out/
+
+# === Mac/Linux/Windows OS Files ===
+.DS_Store
+Thumbs.db
+
+# === Dependency locks (optional, keep if you use lockfiles) ===
+Pipfile.lock
+poetry.lock
+yarn.lock
+package-lock.json
