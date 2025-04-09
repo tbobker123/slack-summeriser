@@ -2,7 +2,7 @@ import Head from 'next/head'
 
 export default function Home() {
   const clientId = process.env.NEXT_PUBLIC_SLACK_CLIENT_ID;
-  const redirectUri = process.env.NEXT_PUBLIC_SLACK_REDIRECT_URI;
+  const redirectUri = process.env.NEXT_PUBLIC_BACKEND_AUTH_URL;
 
   return (
     <div style={{ fontFamily: 'sans-serif', padding: '2rem' }}>
