@@ -21,6 +21,7 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 SLACK_CLIENT_ID = os.getenv("SLACK_CLIENT_ID")
 SLACK_CLIENT_SECRET = os.getenv("SLACK_CLIENT_SECRET")
 SLACK_REDIRECT_URI = os.getenv("SLACK_REDIRECT_URI")
+FRONTEND_URL = os.getenv("FRONTEND_REDIRECT_URL")
 
 TOKENS_FILE = "tokens.json"
 
@@ -69,7 +70,8 @@ async def save_auth(payload: AuthPayload):
 async def slack_oauth_redirect(request: Request):
     code = request.query_params.get("code")
     if not code:
-        return {"error": "Missing code from Slack"}
+      return RedirectResponse(f"{FRONTEND_URL}/?installed=error&reason=missing_code")
+
 
     async with httpx.AsyncClient() as client:
         res = await client.get("https://slack.com/api/oauth.v2.access", params={
